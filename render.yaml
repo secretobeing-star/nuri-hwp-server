@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: nuri-hwp-server
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: HWP_SECRET
+        generateValue: true
